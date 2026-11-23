@@ -1,0 +1,110 @@
+{
+  "touched_at": "2026-11-22T17:30:07.062748+00:00",
+  "test_years": [
+    2023
+  ],
+  "refit_on_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "chosen": {
+    "gva_pp": "s_learner",
+    "surplus_pp": "s_learner",
+    "labour_cost_share": "s_learner",
+    "output_pp": "t_learner"
+  },
+  "test": {
+    "gva_pp": {
+      "n": 38995,
+      "r2": 0.5010684935521412,
+      "mae": 0.5218929292608835,
+      "coverage": 0.8987818951147583,
+      "mean_width": 2.278382138233849,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "surplus_pp": {
+      "n": 41482,
+      "r2": 0.4287107749393021,
+      "mae": 0.21518219393816596,
+      "coverage": 0.9034520997058966,
+      "mean_width": 1.015127879342827,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "labour_cost_share": {
+      "n": 41482,
+      "r2": 0.3724279338673926,
+      "mae": 0.09945060006421673,
+      "coverage": 0.9036931681211128,
+      "mean_width": 0.3810321823253399,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "output_pp": {
+      "n": 41482,
+      "r2": 0.7085698876852015,
+      "mae": 0.46521840383098423,
+      "coverage": 0.8959307651511499,
+      "mean_width": 1.9744214045563135,
+      "target_coverage": 0.9,
+      "learner": "t_learner"
+    }
+  },
+  "validation": {
+    "gva_pp": {
+      "n": 38514,
+      "r2": 0.4907612389249002,
+      "mae": 0.5258775497497395,
+      "coverage": 0.8976476086617853,
+      "mean_width": 2.2726898017364134,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "surplus_pp": {
+      "n": 41038,
+      "r2": 0.4066793656767905,
+      "mae": 0.20990704835532412,
+      "coverage": 0.9072323212632195,
+      "mean_width": 1.02795951465534,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "labour_cost_share": {
+      "n": 41038,
+      "r2": 0.45213580478692206,
+      "mae": 0.0975332342609279,
+      "coverage": 0.9047955553389542,
+      "mean_width": 0.38792832820244966,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "output_pp": {
+      "n": 41038,
+      "r2": 0.7041190696106167,
+      "mae": 0.4738725252584157,
+      "coverage": 0.8907597836151859,
+      "mean_width": 1.9655542641488917,
+      "target_coverage": 0.9,
+      "learner": "t_learner"
+    }
+  },
+  "advice_test": {
+    "n": 41482,
+    "move_share": 0.5422834000289282,
+    "mean_abs_gain": 0.1000510391510206,
+    "target_mix": {
+      "diamond": 0.9226,
+      "column": 0.0541,
+      "contract_hollow": 0.0227,
+      "pyramid": 0.0006
+    },
+    "measure": "gva_pp"
+  },
+  "synthetic": false
+}

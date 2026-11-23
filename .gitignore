@@ -1,0 +1,30 @@
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+frontend/node_modules/
+frontend/dist/
+
+# Derived data (rebuilt from data/raw by `python -m asi_shapes.cli build`)
+data/interim/
+data/processed/
+
+# Shape classifier (not part of this repository: the shape is assigned by the frozen rule)
+artifacts/models/
+artifacts/model_card.json
+artifacts/cv_metrics.json
+artifacts/validation_metrics.json
+artifacts/final_test.json
+artifacts/importance.json
+artifacts/ablations.json
+artifacts/migration.csv
+artifacts/migration.json
+artifacts/peer_benchmark.csv
+artifacts/peer_benchmark_meta.json
+artifacts/automation_stage_mix.csv
+reports/RESULTS.md
+reports/ablations.csv
+reports/permutation_importance.csv
+reports/tree_rulebook.txt
+runs/synthetic/

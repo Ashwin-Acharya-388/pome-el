@@ -1,0 +1,11 @@
+standard_category,sno_2016_17_to_2022_23,sno_2023_24,note
+male_workers_direct,1,1,
+female_workers_direct,2,2,
+transgender_workers_direct,not collected,3,new row in the 2023-24 schedule
+direct_workers_subtotal,3,4,derived - recompute rather than trust
+contract_workers,4,5,numbering shifts by one in 2023-24
+total_workers,5,6,derived - recompute rather than trust
+supervisory_managerial_staff,6,7,numbering shifts by one in 2023-24
+other_employees,7,8,numbering shifts by one in 2023-24
+unpaid_family_proprietor_coop,8,9,
+total_employees,9,10,derived - recompute rather than trust; 10th item is presumably total employees - confirm in the schedule

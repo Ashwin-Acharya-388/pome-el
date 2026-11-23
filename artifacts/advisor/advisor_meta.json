@@ -1,0 +1,206 @@
+{
+  "created": "2026-11-22T17:19:48.011380+00:00",
+  "train_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "valid_years": [
+    2022
+  ],
+  "chosen": {
+    "gva_pp": "s_learner",
+    "surplus_pp": "s_learner",
+    "labour_cost_share": "s_learner",
+    "output_pp": "t_learner"
+  },
+  "selection": {
+    "gva_pp": {
+      "s_learner": {
+        "r2": 0.4907612389249002,
+        "mae": 0.5258775497497395,
+        "n": 38514
+      },
+      "t_learner": {
+        "r2": 0.49074829140756826,
+        "mae": 0.5264436494242503,
+        "n": 38514
+      },
+      "chosen": "s_learner"
+    },
+    "surplus_pp": {
+      "s_learner": {
+        "r2": 0.4066793656767905,
+        "mae": 0.20990704835532412,
+        "n": 41038
+      },
+      "t_learner": {
+        "r2": 0.3539842747451576,
+        "mae": 0.21796811155102652,
+        "n": 41038
+      },
+      "chosen": "s_learner"
+    },
+    "labour_cost_share": {
+      "s_learner": {
+        "r2": 0.45213580478692206,
+        "mae": 0.0975332342609279,
+        "n": 41038
+      },
+      "t_learner": {
+        "r2": 0.40607260013493574,
+        "mae": 0.10520573091503399,
+        "n": 41038
+      },
+      "chosen": "s_learner"
+    },
+    "output_pp": {
+      "s_learner": {
+        "r2": 0.7032185122266728,
+        "mae": 0.4755344961671765,
+        "n": 41038
+      },
+      "t_learner": {
+        "r2": 0.7041190696106167,
+        "mae": 0.4738725252584157,
+        "n": 41038
+      },
+      "chosen": "t_learner"
+    }
+  },
+  "interval": {
+    "method": "conformal",
+    "alpha": 0.1,
+    "calib_share": 0.2
+  },
+  "conformal_q": {
+    "gva_pp": {
+      "all": 1.136267303919288,
+      "pyramid": 1.1103190857920906,
+      "column": 1.05735350306359,
+      "diamond": 1.1846974128666137,
+      "contract_hollow": 1.1675789794935092
+    },
+    "surplus_pp": {
+      "all": 0.5180081739107291,
+      "pyramid": 0.31968299858618515,
+      "column": 0.4382435746016852,
+      "diamond": 0.6792141232076493,
+      "contract_hollow": 0.5523038121004717
+    },
+    "labour_cost_share": {
+      "all": 0.19428896901152418,
+      "pyramid": 0.19232390060110222,
+      "column": 0.18431409810093172,
+      "diamond": 0.22179150309909249,
+      "contract_hollow": 0.18318370958206853
+    },
+    "output_pp": {
+      "all": 0.9877445007316914,
+      "pyramid": 0.9708502627264346,
+      "column": 0.9642021347853093,
+      "diamond": 1.0461640797104226,
+      "contract_hollow": 0.9602017023004981
+    }
+  },
+  "features": {
+    "gva_pp": [
+      "log_persons",
+      "rel_cap_pp",
+      "investment_rate",
+      "pm_share",
+      "it_share",
+      "pm_invest_rate",
+      "rel_kwh_pp",
+      "basic_input_share",
+      "import_share",
+      "export_share",
+      "age",
+      "year_index",
+      "state_rel_wage",
+      "state_rel_size",
+      "nic2",
+      "type_of_org",
+      "foreign_share",
+      "iso_cert",
+      "rd_unit",
+      "rural_urban",
+      "shape"
+    ],
+    "surplus_pp": [
+      "log_persons",
+      "rel_cap_pp",
+      "investment_rate",
+      "pm_share",
+      "it_share",
+      "pm_invest_rate",
+      "rel_kwh_pp",
+      "basic_input_share",
+      "import_share",
+      "export_share",
+      "age",
+      "year_index",
+      "state_rel_wage",
+      "state_rel_size",
+      "nic2",
+      "type_of_org",
+      "foreign_share",
+      "iso_cert",
+      "rd_unit",
+      "rural_urban",
+      "shape"
+    ],
+    "labour_cost_share": [
+      "log_persons",
+      "rel_cap_pp",
+      "investment_rate",
+      "pm_share",
+      "it_share",
+      "pm_invest_rate",
+      "rel_kwh_pp",
+      "basic_input_share",
+      "import_share",
+      "export_share",
+      "age",
+      "year_index",
+      "state_rel_wage",
+      "state_rel_size",
+      "nic2",
+      "type_of_org",
+      "foreign_share",
+      "iso_cert",
+      "rd_unit",
+      "rural_urban",
+      "shape"
+    ],
+    "output_pp": [
+      "log_persons",
+      "rel_cap_pp",
+      "investment_rate",
+      "pm_share",
+      "it_share",
+      "pm_invest_rate",
+      "rel_kwh_pp",
+      "basic_input_share",
+      "import_share",
+      "export_share",
+      "age",
+      "year_index",
+      "state_rel_wage",
+      "state_rel_size",
+      "nic2",
+      "type_of_org",
+      "foreign_share",
+      "iso_cert",
+      "rd_unit",
+      "rural_urban",
+      "shape"
+    ]
+  },
+  "rows": 322568,
+  "synthetic": false,
+  "definitions_hash": "552fc037ad2234c8"
+}

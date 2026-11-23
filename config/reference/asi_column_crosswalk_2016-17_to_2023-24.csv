@@ -1,0 +1,55 @@
+block,standard_name,meaning,2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,note
+A,year,survey year code,yr,yr,YR,yr,CHECK,yr,yr,yr,2020-21 names not verified
+A,block,block code,blk,blk,BLK,blk,CHECK,blk,blk,blk,
+A,dsl,dispatch serial number (merge key within one year only),dsl,a1,A1,a1,CHECK,a1,a1,a1,the same factory can get a different DSL in another year
+A,psl,permanent serial number,psl,a2,A2,a2,CHECK,a2,a2,a2,stored as text; probably masked - count distinct values after download
+A,scheme,census (1) or sample (2),scheme,a3,A3,a3,CHECK,a3,a3,a3,
+A,nic4_frame,4-digit NIC 2008 code as per frame,ind_cd_frame,a4,A4,a4,CHECK,a4,a4,a4,
+A,nic5_return,5-digit NIC 2008 code as per return,ind_cd_return,a5,A5,a5,CHECK,a5,a5,a5,
+A,state,state code,state_cd,a7,A7,a7,CHECK,a7,a7,a7,check the state code list for each year
+A,district,district code,district_cd,a8,A8,a8,CHECK,a8,a8,a8,
+A,rural_urban,sector (1 rural / 2 urban),rural_urban_cd,a9,A9,a9,CHECK,a9,a9,a9,
+A,ro_sro,RO/SRO code,ro_sro_cd,a10,A10,a10,CHECK,a10,a10,a10,
+A,n_units,number of units covered by the return,no_of_units,a11,A11,a11,CHECK,a11,a11,a11,keep single-unit returns or control for this
+A,status,status of unit (1 = open),unit_status,a12,A12,a12,CHECK,a12,a12,a12,
+A,bonus,bonus (Rs),bonus,bonus,BONUS,bonus,CHECK,bonus,bonus,bonus,bonus/pf/welfare sit in Block A not Block E
+A,pf,provident and other funds (Rs),pf,pf,PF,pf,CHECK,pf,pf,pf,
+A,welfare,workmen and staff welfare (Rs),welfare,welfare,WELFARE,welfare,CHECK,welfare,welfare,welfare,
+A,days_mfg,working days manufacturing,mwdays,mwdays,MWDAYS,mwdays,CHECK,mwdays,mwdays,mwdays,
+A,days_nonmfg,working days non-manufacturing,nwdays,nwdays,NWDAYS,nwdays,CHECK,nwdays,nwdays,nwdays,
+A,days_total,working days total,wdays,wdays,WDAYS,wdays,CHECK,wdays,wdays,wdays,
+A,cost_of_production,total cost of production (Rs),costop,costop,COSTOP,costop,CHECK,costop,costop,costop,
+A,export_share,share (%) of output directly exported,expshare,expshare,EXPSHARE,expshare,CHECK,expshare,expshare,expshare,
+A,multiplier,survey weight,mult,mult,MULT,mult,CHECK,mult,mult,mult,format documented as 9999.99999999 up to 2021-22 and 99999.99999999 in 2022-23 and 2023-24 - both 8 decimals; check actual values are decimals
+B,dsl,merge key,dsl,ab01,AB01,ab01,CHECK,ab01,ab01,ab01,
+B,type_of_org,type of organisation (code),type_of_org,b02,B02,b02,CHECK,b02,b02,b02,
+B,cin,corporate identification number,cin,b03,B03,b03,CHECK,b03,b03,b03,do not use as a feature
+B,iso_cert,ISO 14000 certification,ISO_cert,b04,B04,b04,CHECK,b04,b04,b04,
+B,year_initial_production,year of initial production,yr_initial_production,b05,B05,b05,CHECK,b05,b05,b05,use to compute factory age
+B,acc_year_from,accounting year from,acc_yr_from,b06f,B06F,b06f,CHECK,b06f,b06f,b06f,
+B,acc_year_to,accounting year to,acc_yr_to,b06t,B06T,b06t,CHECK,b06t,b06t,b06t,
+B,months_operation,number of months of operation,no_mths_op,b07,B07,b07,CHECK,b07,b07,b07,
+B,foreign_share,foreign entities in share capital (1 yes / 2 no),share_cap,b08,B08,b08,CHECK,b08,b08,b08,
+B,rd_unit,R&D unit (1 registered DST/DBT / 2 others / 3 none),RandD,b09,B09,b09,CHECK,b09,b09,b09,
+B,formal_training,unit offered formal training (1 yes / 2 no),NOT COLLECTED,NOT COLLECTED,NOT COLLECTED,NOT COLLECTED,CHECK (13 variables),b11,b11,b11,only usable from 2020-21 or 2021-22 onward
+C,dsl,merge key,DSL,ac01,CHECK,ac01,CHECK,CHECK,CHECK,AC01 (record layout),
+C,asset_sno,asset type row number,sno,c_11,CHECK,c_11,CHECK,CHECK,CHECK,CHECK,confirm asset codes in each year's schedule (older panel: 3 = plant and machinery 5 = computers and software)
+C,gross_open,gross value opening,GrossValueOpening,c_13,CHECK,c_13,CHECK,CHECK,CHECK,CHECK,
+C,gross_reval,gross addition due to revaluation,GrossValueAddDueToReval,c_14,CHECK,c_14,CHECK,CHECK,CHECK,CHECK,
+C,gross_addition,gross actual addition during the year (capital investment),GrossValueActualAddition,c_15,CHECK,c_15,CHECK,CHECK,CHECK,CHECK,
+C,gross_deduction,gross deduction and adjustment,GrossValueDedAdj,c_16,CHECK,c_16,CHECK,CHECK,CHECK,CHECK,
+C,gross_close,gross value closing,GrossValueClose,c_17,CHECK,c_17,CHECK,CHECK,CHECK,CHECK,
+C,dep_begin,depreciation up to year beginning,DepUpToYearBeg,c_18,CHECK,c_18,CHECK,CHECK,CHECK,CHECK,
+C,dep_year,depreciation provided during the year,DepProvidedDuringtheYear,c_19,CHECK,c_19,CHECK,CHECK,CHECK,CHECK,
+C,dep_adjust,depreciation adjustment for sold/discarded,DepAdjustment,c_110,CHECK,c_110,CHECK,CHECK,CHECK,CHECK,
+C,dep_end,depreciation up to year end,DepUptoyearend,c_111,CHECK,c_111,CHECK,CHECK,CHECK,CHECK,
+C,net_open,net value opening,NVO,c_112,CHECK,c_112,CHECK,CHECK,CHECK,CHECK,
+C,net_close,net value closing,NVC,c_113,CHECK,c_113,CHECK,CHECK,CHECK,CHECK,
+E,dsl,merge key,DSL,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,AE01,
+E,staff_sno,staff category row number - SEE asi_staff_category_crosswalk.csv,Sno,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,EI1,numbering changes in 2023-24 (9 items before and 10 items from 2023-24)
+E,mandays_mfg,mandays worked manufacturing,MandaysWorkedManuf,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,EI3,
+E,mandays_nonmfg,mandays worked non-manufacturing,MandaysWorkedNonManu,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,EI4,
+E,mandays_total,mandays worked total,MandaysWorkedTotal,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,EI5,
+E,avg_persons,average number of persons worked,AvgNoofPersonsWorked,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,EI6,
+E,mandays_paid,number of mandays paid for,NoofMandaysPaidfor,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,EI7,
+E,wages,wages and salaries (Rs),wagesSalary,CHECK,CHECK,CHECK,CHECK,CHECK,CHECK,EI8,

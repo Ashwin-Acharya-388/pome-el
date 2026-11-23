@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asi-shapes"
+version = "0.1.0"
+description = "Classify Indian factories into four workforce shapes from firm characteristics (ASI 2016-17 to 2023-24)"
+requires-python = ">=3.10"
+dependencies = ["numpy","pandas","scipy","scikit-learn","joblib","PyYAML","pyarrow","fastapi","uvicorn","pydantic"]
+
+[project.scripts]
+asi-shapes = "asi_shapes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

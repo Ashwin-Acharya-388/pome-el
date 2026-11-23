@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Factory Structure Advisor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 3 29 16 16 29 3 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 10 22 16 16 22 10 16Z" fill="currentColor"/></svg>
+    </div>
+    <div>
+      <h1>Factory Structure Advisor</h1>
+      <p class="sub">Workforce shape, predicted performance and advice from ASI 2016-17 to 2023-24 — with SHAP explanations</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="advice" role="tab">Advice</button>
+    <button class="tab" data-tab="about" role="tab">About the models</button>
+  </nav>
+</header>
+
+<main id="tab-advice" class="layout">
+  <section class="panel form-panel">
+    <div class="panel-head">
+      <h2>Factory record</h2>
+      <p class="hint">Field names are the ASI 2023-24 column codes. Long-block items carry their row number
+        (e.g. <code>E5_EI6</code> = Block E row 5, average persons worked). Rupee values as reported.</p>
+      <div class="actions">
+        <button id="btn-example" class="btn ghost">Load example</button>
+        <button id="btn-clear" class="btn ghost">Clear</button>
+        <button id="btn-json" class="btn ghost">Paste / export JSON</button>
+      </div>
+    </div>
+    <form id="form" autocomplete="off"></form>
+    <div class="submit-bar">
+      <span id="status" class="status" role="status"></span>
+      <button id="btn-advise" class="btn primary">Get advice</button>
+    </div>
+  </section>
+
+  <section class="panel results" id="results" aria-live="polite">
+    <div class="empty">
+      <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 6 58 32 32 58 6 32Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 20 44 32 32 44 20 32Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <h2>Enter a factory, then press <em>Get advice</em></h2>
+      <p>Or press <em>Load example</em> to see a made-up textile factory. Required fields are marked ●.</p>
+    </div>
+  </section>
+</main>
+
+<main id="tab-about" class="about hidden"></main>
+
+<dialog id="json-dlg">
+  <form method="dialog" class="dlg">
+    <h3>Factory record as JSON</h3>
+    <p class="hint">Paste a JSON object keyed by ASI codes, or copy the current form.</p>
+    <textarea id="json-text" rows="16" spellcheck="false"></textarea>
+    <div class="actions right">
+      <button value="cancel" class="btn ghost">Close</button>
+      <button id="json-apply" value="apply" class="btn primary">Apply to form</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  Associations from similar factories in the Annual Survey of Industries, not causal effects. Switching costs and
+  labour-law limits are not modelled. Local research tool — no data leaves this computer.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

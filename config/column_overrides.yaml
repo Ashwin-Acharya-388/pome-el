@@ -1,0 +1,42 @@
+# Manual column mapping, applied BEFORE the crosswalk/alias resolution.
+# Format:   <year start>: { <block>: { <standard_name>: <actual column name> } }
+#
+# Filled in from the REAL ASI files (2016-17 .. 2022-23 CSV, 2023-24 SPSS). Evidence:
+#  * 2023-24 .sav variable labels: EI1 = S.No., EI3/EI4/EI5 = mandays worked mfg/non-mfg/total,
+#    EI6 = average number of persons worked, EI7 = mandays paid for, EI8 = wages/salaries;
+#    J11 = S.No., J17 = gross sale value, J113 = ex-factory value of quantity manufactured;
+#    HI1/II1 = S.No., HI6/II6 = purchase value.
+#  * 2017-18 .. 2021-22 Block E headers are E11, E13..E18 (same pattern as EI1, EI3..EI8 without the "I").
+#    Checked on the data: E13 + E14 == E15 for 100% of rows, median E15/E16 ~ 300 days, E11 takes
+#    values 1..9 for every factory, wage per person (E18/E16) moves smoothly from 2016-17 to 2023-24.
+#  * 2016-17 descriptive names follow the same column order (Sno, MandaysWorkedManuf, ...; j_i1 .. j_i13).
+#  * 2017-18 Block J DSL column is called J01 (all values match Block A DSLs).
+#  * Block J value = ex-factory value (J113 / j_i13), as stated in the README, not gross sale value (J17).
+2016:
+  H: { dsl: DSL, item: sno, value: PurchaseValue }
+  I: { dsl: DSL, item: Sno, value: PurchValue }
+  J: { dsl: dsl, item: j_i1, value: j_i13 }
+2017:
+  E: { dsl: AE01, staff_sno: E11, mandays_mfg: E13, mandays_nonmfg: E14, mandays_total: E15,
+       avg_persons: E16, mandays_paid: E17, wages: E18 }
+  J: { dsl: J01, item: J11, value: J113 }
+2018:
+  E: { dsl: AE01, staff_sno: E11, mandays_mfg: E13, mandays_nonmfg: E14, mandays_total: E15,
+       avg_persons: E16, mandays_paid: E17, wages: E18 }
+  J: { value: J113 }
+2019:
+  E: { dsl: AE01, staff_sno: E11, mandays_mfg: E13, mandays_nonmfg: E14, mandays_total: E15,
+       avg_persons: E16, mandays_paid: E17, wages: E18 }
+  J: { value: J113 }
+2020:
+  E: { dsl: AE01, staff_sno: E11, mandays_mfg: E13, mandays_nonmfg: E14, mandays_total: E15,
+       avg_persons: E16, mandays_paid: E17, wages: E18 }
+  J: { value: J113 }
+2021:
+  E: { dsl: AE01, staff_sno: E11, mandays_mfg: E13, mandays_nonmfg: E14, mandays_total: E15,
+       avg_persons: E16, mandays_paid: E17, wages: E18 }
+  J: { value: J113 }
+2022:
+  J: { value: J113 }
+2023:
+  J: { value: J113 }

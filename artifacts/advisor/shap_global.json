@@ -1,0 +1,117 @@
+{
+  "measure": "gva_pp",
+  "n": 2000,
+  "mean_abs_shap": [
+    {
+      "feature": "rel_cap_pp",
+      "label": "Capital per person vs industry",
+      "value": 0.29569262299003585
+    },
+    {
+      "feature": "rel_kwh_pp",
+      "label": "Electricity use per person vs industry",
+      "value": 0.196790240240312
+    },
+    {
+      "feature": "basic_input_share",
+      "label": "Basic items share of inputs",
+      "value": 0.17331068657943258
+    },
+    {
+      "feature": "nic2",
+      "label": "Industry (NIC 2-digit)",
+      "value": 0.1288242936017599
+    },
+    {
+      "feature": "log_persons",
+      "label": "Size (persons engaged)",
+      "value": 0.09600887250029826
+    },
+    {
+      "feature": "it_share",
+      "label": "Computers & software share of assets",
+      "value": 0.09153626306997234
+    },
+    {
+      "feature": "investment_rate",
+      "label": "Investment rate (additions / opening assets)",
+      "value": 0.08002819044273476
+    },
+    {
+      "feature": "import_share",
+      "label": "Imported share of inputs",
+      "value": 0.07254488584536381
+    },
+    {
+      "feature": "state_rel_wage",
+      "label": "State wage level vs national",
+      "value": 0.05622837886098347
+    },
+    {
+      "feature": "shape",
+      "label": "Workforce shape",
+      "value": 0.05136033858123049
+    },
+    {
+      "feature": "age",
+      "label": "Factory age",
+      "value": 0.034651091838301076
+    },
+    {
+      "feature": "type_of_org",
+      "label": "Type of organisation",
+      "value": 0.02931710107729998
+    },
+    {
+      "feature": "pm_invest_rate",
+      "label": "Plant & machinery investment rate",
+      "value": 0.025193338294197006
+    },
+    {
+      "feature": "year_index",
+      "label": "Survey year",
+      "value": 0.023756623566416665
+    },
+    {
+      "feature": "iso_cert",
+      "label": "ISO certification",
+      "value": 0.021619424658872802
+    },
+    {
+      "feature": "rural_urban",
+      "label": "Rural / urban",
+      "value": 0.020401681550153
+    },
+    {
+      "feature": "pm_share",
+      "label": "Plant & machinery share of assets",
+      "value": 0.015279492104659178
+    },
+    {
+      "feature": "state_rel_size",
+      "label": "State typical factory size vs national",
+      "value": 0.013167775479590926
+    },
+    {
+      "feature": "foreign_share",
+      "label": "Foreign share capital",
+      "value": 0.009982526454500599
+    },
+    {
+      "feature": "export_share",
+      "label": "Export share of output",
+      "value": 0.005446383652272184
+    },
+    {
+      "feature": "rd_unit",
+      "label": "R&D unit",
+      "value": 0.004754687386811826
+    }
+  ],
+  "mean_shape_contribution_by_actual_shape": {
+    "pyramid": -0.10004252367291624,
+    "column": 0.01392148930395586,
+    "diamond": 0.09088673880732247,
+    "contract_hollow": -0.01737487946991562
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "validation": {
+    "gva_pp": {
+      "n": 38514,
+      "r2": 0.4907612389249002,
+      "mae": 0.5258775497497395,
+      "coverage": 0.8976476086617853,
+      "mean_width": 2.2726898017364134,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "surplus_pp": {
+      "n": 41038,
+      "r2": 0.4066793656767905,
+      "mae": 0.20990704835532412,
+      "coverage": 0.9072323212632195,
+      "mean_width": 1.02795951465534,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "labour_cost_share": {
+      "n": 41038,
+      "r2": 0.45213580478692206,
+      "mae": 0.0975332342609279,
+      "coverage": 0.9047955553389542,
+      "mean_width": 0.38792832820244966,
+      "target_coverage": 0.9,
+      "learner": "s_learner"
+    },
+    "output_pp": {
+      "n": 41038,
+      "r2": 0.7041190696106167,
+      "mae": 0.4738725252584157,
+      "coverage": 0.8907597836151859,
+      "mean_width": 1.9655542641488917,
+      "target_coverage": 0.9,
+      "learner": "t_learner"
+    }
+  },
+  "advice_validation": {
+    "n": 41038,
+    "move_share": 0.5499537014474389,
+    "mean_abs_gain": 0.09749396214909453,
+    "target_mix": {
+      "diamond": 0.9313,
+      "column": 0.0541,
+      "contract_hollow": 0.0112,
+      "pyramid": 0.0034
+    },
+    "measure": "gva_pp"
+  },
+  "mean_outcome_by_shape_and_size": {
+    "0-49": {
+      "pyramid": -0.2981,
+      "column": -0.1812,
+      "diamond": -0.1163,
+      "contract_hollow": -0.2341
+    },
+    "1000+": {
+      "pyramid": 0.5309,
+      "column": 0.6007,
+      "diamond": 0.6655,
+      "contract_hollow": 0.5822
+    },
+    "200-999": {
+      "pyramid": 0.257,
+      "column": 0.3413,
+      "diamond": 0.4247,
+      "contract_hollow": 0.3227
+    },
+    "50-199": {
+      "pyramid": -0.04,
+      "column": 0.0574,
+      "diamond": 0.1594,
+      "contract_hollow": 0.0229
+    }
+  },
+  "best_shape_share_of_cells": {
+    "diamond": 0.9579,
+    "column": 0.0421
+  },
+  "recommendation_by_current_shape": {
+    "column": {
+      "MOVE_TO_column": 0,
+      "MOVE_TO_contract_hollow": 93,
+      "MOVE_TO_diamond": 5070,
+      "MOVE_TO_pyramid": 18,
+      "STAY": 3941
+    },
+    "contract_hollow": {
+      "MOVE_TO_column": 449,
+      "MOVE_TO_contract_hollow": 0,
+      "MOVE_TO_diamond": 9856,
+      "MOVE_TO_pyramid": 51,
+      "STAY": 4694
+    },
+    "diamond": {
+      "MOVE_TO_column": 58,
+      "MOVE_TO_contract_hollow": 49,
+      "MOVE_TO_diamond": 0,
+      "MOVE_TO_pyramid": 8,
+      "STAY": 9317
+    },
+    "pyramid": {
+      "MOVE_TO_column": 713,
+      "MOVE_TO_contract_hollow": 111,
+      "MOVE_TO_diamond": 6093,
+      "MOVE_TO_pyramid": 0,
+      "STAY": 517
+    }
+  },
+  "matching": {
+    "pairs": 12,
+    "same_sign_share": 1.0,
+    "corr_model_vs_matched": 0.9785047006271969
+  },
+  "placebo": {
+    "n": 41038,
+    "move_share": 0.002436765924265315,
+    "mean_abs_gain": 0.006116899815077185,
+    "target_mix": {
+      "diamond": 0.49,
+      "pyramid": 0.25,
+      "column": 0.22,
+      "contract_hollow": 0.04
+    },
+    "measure": "gva_pp"
+  },
+  "sensitivity": {
+    "main": {
+      "n": 41038,
+      "move_share": 0.5499537014474389,
+      "mean_abs_gain": 0.09749396214909453,
+      "target_mix": {
+        "diamond": 0.9313,
+        "column": 0.0541,
+        "contract_hollow": 0.0112,
+        "pyramid": 0.0034
+      },
+      "measure": "gva_pp",
+      "r2": 0.4907612389249002
+    },
+    "with_wage_features": {
+      "n": 41038,
+      "move_share": 0.07049563818899557,
+      "mean_abs_gain": 0.02176255118418114,
+      "target_mix": {
+        "contract_hollow": 0.5513,
+        "pyramid": 0.2312,
+        "diamond": 0.1134,
+        "column": 0.104
+      },
+      "measure": "gva_pp",
+      "r2": 0.563050175970097
+    },
+    "exclude_covid_year": {
+      "n": 41038,
+      "move_share": 0.5364540182270091,
+      "mean_abs_gain": 0.09787408643863883,
+      "target_mix": {
+        "diamond": 0.921,
+        "column": 0.061,
+        "contract_hollow": 0.0147,
+        "pyramid": 0.0033
+      },
+      "measure": "gva_pp",
+      "r2": 0.4907931449347981
+    },
+    "quartile_cutoffs": {
+      "n": 41038,
+      "move_share": 0.5782689214874019,
+      "mean_abs_gain": 0.10407296993521356,
+      "target_mix": {
+        "diamond": 0.9561,
+        "column": 0.0346,
+        "contract_hollow": 0.0073,
+        "pyramid": 0.002
+      },
+      "measure": "gva_pp",
+      "r2": 0.49194630181064214
+    }
+  }
+}

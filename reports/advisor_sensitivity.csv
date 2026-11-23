@@ -1,0 +1,6 @@
+variant,r2,move_share,mean_abs_gain,target_mix
+main,0.4907612389249002,0.5499537014474389,0.09749396214909453,"{'diamond': 0.9313, 'column': 0.0541, 'contract_hollow': 0.0112, 'pyramid': 0.0034}"
+with_wage_features,0.563050175970097,0.07049563818899557,0.02176255118418114,"{'contract_hollow': 0.5513, 'pyramid': 0.2312, 'diamond': 0.1134, 'column': 0.104}"
+exclude_covid_year,0.4907931449347981,0.5364540182270091,0.09787408643863883,"{'diamond': 0.921, 'column': 0.061, 'contract_hollow': 0.0147, 'pyramid': 0.0033}"
+quartile_cutoffs,0.49194630181064214,0.5782689214874019,0.10407296993521356,"{'diamond': 0.9561, 'column': 0.0346, 'contract_hollow': 0.0073, 'pyramid': 0.002}"
+placebo,,0.002436765924265315,0.006116899815077185,"{'diamond': 0.49, 'pyramid': 0.25, 'column': 0.22, 'contract_hollow': 0.04}"

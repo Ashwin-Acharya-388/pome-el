@@ -1,0 +1,221 @@
+# ASI workforce-shape classifier: single source of configuration.
+# Years are the START year of the financial year (2016 = 2016-17).
+seed: 42
+years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+year_labels: {2016: "2016-17", 2017: "2017-18", 2018: "2018-19", 2019: "2019-20",
+              2020: "2020-21", 2021: "2021-22", 2022: "2022-23", 2023: "2023-24"}
+
+paths:
+  raw: data/raw                  # data/raw/<2016-17>/ (or <2016>/) holding one or more files per block
+  interim: data/interim
+  processed: data/processed
+  artifacts: artifacts
+  reports: reports
+  simulation: runs/simulation    # SYNTHETIC company histories (evolution-simulate); never mixed with real data
+  column_overrides: config/column_overrides.yaml
+  crosswalk: config/reference/asi_column_crosswalk_2016-17_to_2023-24.csv
+  staff_crosswalk: config/reference/asi_staff_category_crosswalk.csv
+
+# Number of staff-category items in Block E, by year (verified from the schedules).
+staff_layout:
+  default: 9
+  2023: 10
+
+# Grand-total rows of the long blocks (verified on the real 2016-17..2023-24 files: the named total equals
+# its parts for 100% of factories). Harmonisation keeps ONLY the total row, because the blocks also carry
+# subtotal rows that would double count. Each rule is re-checked on every year's data; if fewer than
+# `min_match` of factories agree, the year falls back to the generic "highest row is a total" detector.
+#   C: row 10 = 1 (land) + 8 (subtotal of rows 2-7) + 9;  H: row 23 (code 9993000) = 12 (basic) + 22 (non-basic)
+#   I: row 7 (code 9994000) = all other rows;             J: row 12 (code 9995000) = all other rows
+block_totals:
+  min_match: 0.90
+  C: {total: 10, parts: [1, 8, 9]}
+  H: {total: 23, parts: [12, 22]}
+  I: {total: 7, parts: others}
+  J: {total: 12, parts: others}
+
+# Extra per-factory sums of specific rows (used only by the extended feature set in `improve`).
+# Row meanings verified on the real files:
+#  C: depreciation rate by row (land ~1%, buildings ~6%, plant & machinery ~10% and ~60% of net assets, transport
+#     ~21%, computers & software ~40%, capital work in progress ~0%) matches the ASI asset list 1..9.
+#  H: rows 15-16 are measured in unit 28 "K. Watt" (electricity own-generated / purchased), row 18 in tonnes (coal),
+#     row 19 in kg (other fuel), row 17 value only (petroleum products); row 12 (code 9990100) = total basic items.
+block_rows:
+  C:
+    pm_net_close: {rows: [3], field: net_close}          # plant & machinery
+    it_net_close: {rows: [5], field: net_close}          # computers & software
+    pm_addition: {rows: [3], field: gross_addition}
+  H:
+    input_basic: {rows: [12], field: value}
+    energy_cost: {rows: [15, 16, 17, 18, 19], field: value}
+    kwh: {rows: [15, 16], field: qty, unit: 28}
+
+# Capital stock basis. About 47% of open ASI factories report Block C on a NET-value basis only (gross opening /
+# closing and accumulated depreciation blank; net values, additions and depreciation filled and reconciling for
+# 99.7%). `net` uses net fixed assets for every factory: capital per person = net closing / persons engaged,
+# investment rate = actual additions / net opening, depreciation rate = depreciation in year / net opening.
+# `gross` = the original gross-value definitions (drops the net-only reporters at cleaning).
+capital:
+  basis: net
+
+clean:
+  keep_open_only: true          # status == 1
+  single_unit_only: true        # n_units == 1 (multi-unit returns pool several factories)
+  nic2_range: [10, 33]          # manufacturing divisions only
+  min_persons: 1
+  min_months_operation: 0       # 0 = off. Set 12 to keep full-year reporters only.
+  require_positive_capital: true
+  require_output: true
+
+recode_qa:                      # compares recomputed totals with the totals reported in Block E
+  tolerance: 0.01               # relative gap that counts as a mismatch for one factory
+  warn: 0.20                    # share of mismatching factories that triggers a warning
+  fail: 0.50                    # share that aborts harmonisation (wrong staff layout assumed)
+
+# Shape definitions: cut-offs are fitted ONCE on the base period and then frozen.
+shapes:
+  base_period: [2016, 2017, 2018]
+  lo_q: 0.333333333             # diamond below this quantile of base_share
+  hi_q: 0.666666667             # pyramid above this quantile of base_share
+  contract_q: 0.666666667       # contract-hollow above this quantile of contract_share ...
+  contract_floor: 0.10          # ... and above this absolute floor (0.0 reproduces the plan literally)
+  min_group_n: 300              # min base-period factories for a 2-digit NIC cut-off, else NIC band, else all
+  weighted_cutoffs: false
+  nic_bands:
+    food_bev_tobacco: [10, 12]
+    textiles_leather: [13, 15]
+    wood_paper_print: [16, 18]
+    chem_pharma_rubber: [19, 22]
+    minerals_metals: [23, 25]
+    machinery_electronics: [26, 28]
+    transport_other: [29, 33]
+
+automation:
+  # Nominal Rs are deflated before comparison with base-period medians (automation stage only).
+  # WPI, Manufactured Products (weight 64.23), base 2011-12=100, financial-year averages, FINAL:
+  #   110.7, 113.8, 117.9, 118.3, 121.5, 135.0, 142.6, 140.2 (2016-17 .. 2023-24)
+  # Source: Economic Survey 2023-24 Statistical Appendix, Table 4.4 (data: Office of the Economic Adviser, DPIIT)
+  #   https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/stat/tab44.pdf
+  # Stored relative to 2016-17 (= index / 110.7); only ratios matter.
+  price_index: {2016: 1.0, 2017: 1.0280, 2018: 1.0650, 2019: 1.0687, 2020: 1.0976, 2021: 1.2195, 2022: 1.2882, 2023: 1.2665}
+  stage_names: {0: "manual", 1: "early", 2: "mixed", 3: "automated"}
+
+split:
+  train_years: [2016, 2017, 2018, 2019, 2020, 2021]
+  valid_years: [2022]
+  test_years: [2023]
+  covid_years: [2020]
+
+features:
+  numeric_core: [log_persons, rel_output_pp, rel_cap_pp, investment_rate, dep_rate,
+                 input_share, import_share, export_share, age, year_index]
+  numeric_wage: [rel_wage_pp, labour_cost_share]
+  categorical: [nic2, type_of_org, foreign_share, iso_cert, rd_unit, rural_urban]
+  automation_only: [rel_cap_pp, investment_rate, dep_rate, nic2]
+  # Extended set (used only by `improve`; the official serving model keeps the list above).
+  numeric_extra: [pm_share, it_share, pm_invest_rate, rel_kwh_pp, energy_share, basic_input_share,
+                  rd_share, repair_share, rent_share, interest_share, state_rel_wage, state_rel_size]
+  automation_extra: [pm_share, it_share, pm_invest_rate, rel_kwh_pp, energy_share]
+  winsor: {lo: 0.01, hi: 0.99, min_group_n: 200}
+
+model:
+  serving: gb                   # gb | auto (auto = simplest model within tolerance of the best)
+  tolerance: 0.01
+  max_train_rows: 150000
+  cv_folds: 5
+  cv_rows: 30000
+  candidates: [baseline, logit, tree, rf, gb]
+  rf: {n_estimators: 150, min_samples_leaf: 20, max_depth: 18}
+  gb: {n_estimators: 300, learning_rate: 0.06, num_leaves: 31, min_child_samples: 40}
+  tree: {max_depth: 4, min_samples_leaf: 200}
+
+# `improve`: experiments chosen ONLY by state-grouped CV on 2016-17..2022-23 (the test year is never used;
+# the official test result stays the one in artifacts/final_test.json).
+improve:
+  cv_years: [2016, 2017, 2018, 2019, 2020, 2021, 2022]
+  cv_folds: 5
+  fit_rows: 120000          # rows sampled from the training folds for each fit
+  n_tune: 12                # random hyper-parameter draws for LightGBM
+  near_cutoff_margin: 0.03  # |share - cut-off| below this counts as "near a cut-off"
+  n_jobs: 8
+
+# ---------------------------------------------------------------------------------------------------------
+# Structure advisor (advisor.py). Predicts PERFORMANCE, so the factory's shape IS an input here. Worker counts
+# enter only through the frozen shape rule (holding shares fixed while switching shape would be incoherent).
+# Separate from the classifier: the classifier's leakage rules and feature lists are untouched.
+advisor:
+  output_source: J                    # rows whose output is the Block J ex-factory value (costop fallback dropped)
+  measures:                           # all relative to the NIC-2 x year median (0 = typical factory)
+    gva_pp: {label: "log gross value added per person", better: higher}
+    surplus_pp: {label: "operating surplus PROXY per person (share of typical output per person)", better: higher}
+    labour_cost_share: {label: "labour cost / output", better: lower}
+    output_pp: {label: "log output per person", better: higher}
+  decision_measure: gva_pp
+  min_gain: 0.05                      # minimum predicted gain on the decision measure to recommend MOVE
+  features: [log_persons, rel_cap_pp, investment_rate, pm_share, it_share, pm_invest_rate, rel_kwh_pp,
+             basic_input_share, import_share, export_share, age, year_index, state_rel_wage, state_rel_size]
+  categorical: [nic2, type_of_org, foreign_share, iso_cert, rd_unit, rural_urban]
+  wage_features: [rel_wage_pp]        # sensitivity only ("with wage features")
+  wage_allowed_for: [gva_pp, output_pp]   # never for labour_cost_share / surplus_pp (mechanical component)
+  target_winsor: {lo: 0.01, hi: 0.99, min_group_n: 200}   # limits by NIC-2, fitted on training rows only
+  learners: [s_learner, t_learner]    # s = one GB model with shape as a feature; t = one GB model per shape
+  select_tolerance_r2: 0.005          # within this R2, the learner with lower MAE wins
+  gb: {n_estimators: 400, learning_rate: 0.05, num_leaves: 63, min_child_samples: 50}
+  max_train_rows: 150000
+  interval: {method: conformal, alpha: 0.10, calib_share: 0.20}   # conformal | quantile (CQR)
+  gain_interval: {method: bootstrap, n_boot: 10, level: 0.90, boot_rows: 60000}   # bootstrap | prediction
+  boot_measures: [gva_pp]
+  overlap: {min_n: 30, levels: [L3, L2, L1]}   # L3 = NIC-2 x size x capital band, L2 = NIC-2 x size, L1 = NIC-2
+  matching: {max_rows: 20000, features: [log_persons, rel_cap_pp, investment_rate, age]}
+  placebo: {seed: 11}
+  n_jobs: 8
+  walkforward: {origins: [2017, 2018, 2019, 2020, 2021], horizons: [1, 2]}   # train <= t, score t+1, t+2; test year skipped
+
+# How factories evolve after advice (evolution.py). Train the advisor on years <= t, then re-advise in t+1, t+2.
+evolution:
+  origins: [2017, 2018, 2019, 2020, 2021]   # real data; the test year (2023) is never used
+  horizons: [1, 2]
+  min_group_n: 30                 # factories per group (NIC-2 x state x size band) in BOTH years
+  simulation:                     # SYNTHETIC companies with ids (runs/simulation/); not a finding about real factories
+    n_firms: 30000
+    years: [2016, 2022]
+    origins: [2019]               # train on simulated 2016..t, follow companies to t+1..t+horizon_max
+    horizon_max: 3
+    follow_share: 0.5             # random share of factories advised to move that actually follow the advice
+    noise_firm_sd: 0.55           # persistent firm-level noise (management, location... not observed)
+    noise_year_sd: 0.35           # year-to-year noise; total sd ~0.65 gives R2 near the real ~0.5
+    growth: 0.02                  # mean yearly log growth of persons engaged
+    growth_sd: 0.15
+    automation_drift: 0.03        # yearly rise in capital per person vs industry
+    share_drift: 0.003            # yearly rise in IT and plant & machinery shares
+    persistence: 3.0              # how strongly a factory keeps its shape from one year to the next
+    quality_to_diamond: 0.5       # hidden quality u makes diamond more likely (the confounder)
+    exit_rate: 0.05
+    scenarios:                    # planted TRUE effect of each shape on value added per person (column = 0)
+      real_effect:   {diamond: 0.08, diamond_x_capital: 0.06, pyramid: -0.04, contract_hollow: -0.02, confound_u: 0.15}
+      no_effect:     {diamond: 0.0,  diamond_x_capital: 0.0,  pyramid: 0.0,   contract_hollow: 0.0,   confound_u: 0.15}
+      no_confounder: {diamond: 0.08, diamond_x_capital: 0.06, pyramid: -0.04, contract_hollow: -0.02, confound_u: 0.0}
+
+# Year-by-year replay for the website (replay.py): each year advised by a model trained only on earlier years,
+# summarised for groups of similar factories. Real data only; the test year is never used.
+replay:
+  min_n: 30          # factories a group needs in a year to be shown for that year
+  min_years: 4       # years with data a group needs to get its own chart
+  majority: 0.5      # share of a group's factories advised to move for the group's advice to be MOVE
+  n_boot: 400        # bootstrap draws over group-years for the followed-vs-not range
+  min_groups: 3      # schemes with fewer groups get no page
+  min_group_years: 10  # a page needs at least this many group-years that followed AND that did not follow
+  site_pages: [state]  # groupings published on the website (others are computed but not served)
+
+benchmark:
+  years: [2022, 2023]
+  size_bands: [0, 50, 200, 1000]     # persons engaged; last band is open-ended
+  min_n_per_shape: 30
+
+api:
+  host: 127.0.0.1
+  port: 8000
+
+synthetic:
+  n_per_year: 6000
+  seed: 7
