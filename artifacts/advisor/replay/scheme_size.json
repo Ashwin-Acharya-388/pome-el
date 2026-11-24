@@ -4,15 +4,15 @@
     "title": "Factory size",
     "what": "persons engaged",
     "groups": 4,
-    "group_years_advised_move": 7,
-    "followed": 1,
-    "not_followed": 6,
-    "growth_followed": 0.0075,
-    "growth_not_followed": 0.0001,
-    "difference": 0.0074,
-    "difference_lo": null,
-    "difference_hi": null,
-    "share_groups_advised_move_latest": 0.0
+    "group_years_advised_move": 9,
+    "followed": 2,
+    "not_followed": 7,
+    "growth_followed": 0.0266,
+    "growth_not_followed": 0.0046,
+    "difference": 0.0221,
+    "difference_lo": -0.0028,
+    "difference_hi": 0.0467,
+    "share_groups_advised_move_latest": 0.75
   },
   "years": [
     2016,
@@ -21,7 +21,9 @@
     2019,
     2020,
     2021,
-    2022
+    2022,
+    2023,
+    2024
   ],
   "groups": [
     {
@@ -172,6 +174,50 @@
           },
           "mean_gain_movers": 0.4436,
           "advice": "STAY"
+        },
+        {
+          "year": 2023,
+          "n": 17773,
+          "shape_mix": {
+            "pyramid": 0.2153,
+            "column": 0.2786,
+            "diamond": 0.3253,
+            "contract_hollow": 0.1808
+          },
+          "va_lakh": 3.987,
+          "log_va": 12.8959,
+          "va_vs_industry": -0.235,
+          "move_share": 0.4796,
+          "target_mix": {
+            "pyramid": 0.0002,
+            "column": 0.0866,
+            "diamond": 0.8993,
+            "contract_hollow": 0.0138
+          },
+          "mean_gain_movers": 0.1568,
+          "advice": "STAY"
+        },
+        {
+          "year": 2024,
+          "n": 17750,
+          "shape_mix": {
+            "pyramid": 0.2121,
+            "column": 0.2661,
+            "diamond": 0.3104,
+            "contract_hollow": 0.2114
+          },
+          "va_lakh": 4.302,
+          "log_va": 12.9721,
+          "va_vs_industry": -0.226,
+          "move_share": 0.5497,
+          "target_mix": {
+            "pyramid": 0.0,
+            "column": 0.0344,
+            "diamond": 0.9492,
+            "contract_hollow": 0.0164
+          },
+          "mean_gain_movers": 0.1567,
+          "advice": "MOVE_TO:diamond"
         }
       ],
       "transitions": [
@@ -224,19 +270,39 @@
           "moved_toward": false,
           "va_growth": 0.0339,
           "n": 17871
+        },
+        {
+          "from": 2022,
+          "to": 2023,
+          "advice": "STAY",
+          "target": null,
+          "d_share_target": null,
+          "moved_toward": false,
+          "va_growth": 0.0713,
+          "n": 17773
+        },
+        {
+          "from": 2023,
+          "to": 2024,
+          "advice": "STAY",
+          "target": null,
+          "d_share_target": null,
+          "moved_toward": false,
+          "va_growth": 0.0762,
+          "n": 17750
         }
       ],
       "summary": {
-        "factories_per_year": 18371,
+        "factories_per_year": 17954,
         "first_year": 2016,
-        "last_year": 2022,
+        "last_year": 2024,
         "va_first": 3.245,
-        "va_last": 3.713,
-        "va_growth_pct": 14.4,
+        "va_last": 4.302,
+        "va_growth_pct": 32.6,
         "diamond_first": 0.3752,
-        "diamond_last": 0.34,
-        "latest_advice": "STAY",
-        "latest_move_share": 0.2303,
+        "diamond_last": 0.3104,
+        "latest_advice": "MOVE_TO:diamond",
+        "latest_move_share": 0.5497,
         "advised_years": 0,
         "followed_years": 0,
         "growth_when_followed": null,
@@ -391,6 +457,50 @@
           },
           "mean_gain_movers": 0.4595,
           "advice": "STAY"
+        },
+        {
+          "year": 2023,
+          "n": 12336,
+          "shape_mix": {
+            "pyramid": 0.1708,
+            "column": 0.202,
+            "diamond": 0.1754,
+            "contract_hollow": 0.4518
+          },
+          "va_lakh": 5.547,
+          "log_va": 13.2261,
+          "va_vs_industry": 0.0339,
+          "move_share": 0.6534,
+          "target_mix": {
+            "pyramid": 0.0004,
+            "column": 0.0196,
+            "diamond": 0.9624,
+            "contract_hollow": 0.0176
+          },
+          "mean_gain_movers": 0.167,
+          "advice": "MOVE_TO:diamond"
+        },
+        {
+          "year": 2024,
+          "n": 12892,
+          "shape_mix": {
+            "pyramid": 0.1673,
+            "column": 0.199,
+            "diamond": 0.1759,
+            "contract_hollow": 0.4578
+          },
+          "va_lakh": 5.8,
+          "log_va": 13.2708,
+          "va_vs_industry": 0.0256,
+          "move_share": 0.6973,
+          "target_mix": {
+            "pyramid": 0.0003,
+            "column": 0.0119,
+            "diamond": 0.979,
+            "contract_hollow": 0.0088
+          },
+          "mean_gain_movers": 0.1679,
+          "advice": "MOVE_TO:diamond"
         }
       ],
       "transitions": [
@@ -443,22 +553,42 @@
           "moved_toward": false,
           "va_growth": 0.0032,
           "n": 12054
+        },
+        {
+          "from": 2022,
+          "to": 2023,
+          "advice": "STAY",
+          "target": null,
+          "d_share_target": null,
+          "moved_toward": false,
+          "va_growth": 0.1058,
+          "n": 12328
+        },
+        {
+          "from": 2023,
+          "to": 2024,
+          "advice": "MOVE_TO:diamond",
+          "target": "diamond",
+          "d_share_target": 0.0005,
+          "moved_toward": true,
+          "va_growth": 0.0447,
+          "n": 12336
         }
       ],
       "summary": {
-        "factories_per_year": 11922,
+        "factories_per_year": 12054,
         "first_year": 2016,
-        "last_year": 2022,
+        "last_year": 2024,
         "va_first": 4.573,
-        "va_last": 4.99,
-        "va_growth_pct": 9.1,
+        "va_last": 5.8,
+        "va_growth_pct": 26.8,
         "diamond_first": 0.2007,
-        "diamond_last": 0.1755,
-        "latest_advice": "STAY",
-        "latest_move_share": 0.314,
-        "advised_years": 4,
-        "followed_years": 1,
-        "growth_when_followed": 0.0075,
+        "diamond_last": 0.1759,
+        "latest_advice": "MOVE_TO:diamond",
+        "latest_move_share": 0.6973,
+        "advised_years": 5,
+        "followed_years": 2,
+        "growth_when_followed": 0.0261,
         "growth_when_not_followed": -0.0067
       }
     },
@@ -610,6 +740,50 @@
           },
           "mean_gain_movers": 0.4251,
           "advice": "STAY"
+        },
+        {
+          "year": 2023,
+          "n": 9965,
+          "shape_mix": {
+            "pyramid": 0.1448,
+            "column": 0.1405,
+            "diamond": 0.1191,
+            "contract_hollow": 0.5956
+          },
+          "va_lakh": 7.241,
+          "log_va": 13.4927,
+          "va_vs_industry": 0.2784,
+          "move_share": 0.5556,
+          "target_mix": {
+            "pyramid": 0.0009,
+            "column": 0.0479,
+            "diamond": 0.9149,
+            "contract_hollow": 0.0363
+          },
+          "mean_gain_movers": 0.1503,
+          "advice": "MOVE_TO:diamond"
+        },
+        {
+          "year": 2024,
+          "n": 10595,
+          "shape_mix": {
+            "pyramid": 0.1446,
+            "column": 0.1409,
+            "diamond": 0.1172,
+            "contract_hollow": 0.5973
+          },
+          "va_lakh": 7.477,
+          "log_va": 13.5247,
+          "va_vs_industry": 0.2519,
+          "move_share": 0.6445,
+          "target_mix": {
+            "pyramid": 0.0007,
+            "column": 0.0199,
+            "diamond": 0.97,
+            "contract_hollow": 0.0094
+          },
+          "mean_gain_movers": 0.153,
+          "advice": "MOVE_TO:diamond"
         }
       ],
       "transitions": [
@@ -662,23 +836,43 @@
           "moved_toward": false,
           "va_growth": 0.0204,
           "n": 9036
+        },
+        {
+          "from": 2022,
+          "to": 2023,
+          "advice": "STAY",
+          "target": null,
+          "d_share_target": null,
+          "moved_toward": false,
+          "va_growth": 0.0653,
+          "n": 9512
+        },
+        {
+          "from": 2023,
+          "to": 2024,
+          "advice": "MOVE_TO:diamond",
+          "target": "diamond",
+          "d_share_target": -0.0019,
+          "moved_toward": false,
+          "va_growth": 0.032,
+          "n": 9965
         }
       ],
       "summary": {
-        "factories_per_year": 8457,
+        "factories_per_year": 8549,
         "first_year": 2016,
-        "last_year": 2022,
+        "last_year": 2024,
         "va_first": 6.384,
-        "va_last": 6.784,
-        "va_growth_pct": 6.3,
+        "va_last": 7.477,
+        "va_growth_pct": 17.1,
         "diamond_first": 0.1433,
-        "diamond_last": 0.1139,
-        "latest_advice": "STAY",
-        "latest_move_share": 0.2833,
-        "advised_years": 3,
+        "diamond_last": 0.1172,
+        "latest_advice": "MOVE_TO:diamond",
+        "latest_move_share": 0.6445,
+        "advised_years": 4,
         "followed_years": 0,
         "growth_when_followed": null,
-        "growth_when_not_followed": 0.0095
+        "growth_when_not_followed": 0.0151
       }
     },
     {
@@ -829,6 +1023,50 @@
           },
           "mean_gain_movers": 0.4726,
           "advice": "STAY"
+        },
+        {
+          "year": 2023,
+          "n": 1408,
+          "shape_mix": {
+            "pyramid": 0.1364,
+            "column": 0.1101,
+            "diamond": 0.0824,
+            "contract_hollow": 0.6712
+          },
+          "va_lakh": 9.793,
+          "log_va": 13.7946,
+          "va_vs_industry": 0.5214,
+          "move_share": 0.2656,
+          "target_mix": {
+            "pyramid": 0.008,
+            "column": 0.1471,
+            "diamond": 0.7112,
+            "contract_hollow": 0.1337
+          },
+          "mean_gain_movers": 0.1409,
+          "advice": "STAY"
+        },
+        {
+          "year": 2024,
+          "n": 1570,
+          "shape_mix": {
+            "pyramid": 0.1369,
+            "column": 0.1025,
+            "diamond": 0.0828,
+            "contract_hollow": 0.6777
+          },
+          "va_lakh": 9.196,
+          "log_va": 13.7317,
+          "va_vs_industry": 0.4088,
+          "move_share": 0.2796,
+          "target_mix": {
+            "pyramid": 0.0023,
+            "column": 0.0774,
+            "diamond": 0.82,
+            "contract_hollow": 0.1002
+          },
+          "mean_gain_movers": 0.1424,
+          "advice": "STAY"
         }
       ],
       "transitions": [
@@ -881,19 +1119,39 @@
           "moved_toward": false,
           "va_growth": -0.0036,
           "n": 1224
+        },
+        {
+          "from": 2022,
+          "to": 2023,
+          "advice": "STAY",
+          "target": null,
+          "d_share_target": null,
+          "moved_toward": false,
+          "va_growth": 0.154,
+          "n": 1327
+        },
+        {
+          "from": 2023,
+          "to": 2024,
+          "advice": "STAY",
+          "target": null,
+          "d_share_target": null,
+          "moved_toward": false,
+          "va_growth": -0.0629,
+          "n": 1408
         }
       ],
       "summary": {
-        "factories_per_year": 1155,
+        "factories_per_year": 1185,
         "first_year": 2016,
-        "last_year": 2022,
+        "last_year": 2024,
         "va_first": 8.752,
-        "va_last": 8.396,
-        "va_growth_pct": -4.1,
+        "va_last": 9.196,
+        "va_growth_pct": 5.1,
         "diamond_first": 0.1225,
-        "diamond_last": 0.0814,
+        "diamond_last": 0.0828,
         "latest_advice": "STAY",
-        "latest_move_share": 0.1319,
+        "latest_move_share": 0.2796,
         "advised_years": 0,
         "followed_years": 0,
         "growth_when_followed": null,

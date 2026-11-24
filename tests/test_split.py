@@ -14,7 +14,9 @@ def test_temporal_masks(run):
     m = spl.split_masks(lab, cfg)
     assert not (m["train"] & m["valid"]).any() and not (m["train"] & m["test"]).any() and not (m["valid"] & m["test"]).any()
     assert lab.loc[m["train"], "fy"].max() < lab.loc[m["valid"], "fy"].min() < lab.loc[m["test"], "fy"].min()
-    assert (m["train"] | m["valid"] | m["test"]).all()
+    rest = ~(m["train"] | m["valid"] | m["test"])
+    # rows outside the three splits may only be later years added after the one-time test (e.g. 2024-25)
+    assert (lab.loc[rest, "fy"] > lab.loc[m["test"], "fy"].max()).all()
 
 
 def test_exclude_covid():

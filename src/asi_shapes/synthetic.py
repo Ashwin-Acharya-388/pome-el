@@ -22,7 +22,7 @@ import pandas as pd
 from . import config as C
 from .utils import log, write_json
 
-STYLE = {2016: "desc", 2017: "low", 2018: "up", 2019: "low", 2020: "low", 2021: "low", 2022: "low", 2023: "low"}
+STYLE = {2016: "desc", 2017: "low", 2018: "up", 2019: "low", 2020: "low", 2021: "low", 2022: "low", 2023: "low", 2024: "low"}
 N_ASSET = 7
 
 

@@ -64,3 +64,38 @@ def stage_walkforward(cfg: dict) -> pd.DataFrame:
     write_json({"by_origin": rows, "summary": summ.to_dict(orient="records"),
                 "locked_years_not_used": sorted(locked)}, C.ensure(cfg, "artifacts") / "advisor" / "walkforward.json")
     return summ
+
+
+def stage_score_year(cfg: dict, year: int) -> dict:
+    """Score the advisor on one later year it was never trained on, two ways:
+    A. the frozen final advisor (trained 2016-17..2022-23, the one-time test model): `year - 2022` years ahead;
+    B. an advisor retrained on every year before `year` (learner chosen inside the window): one year ahead.
+    Reports R2, MAE, coverage of the 90% range, mean range width, direction accuracy, and the advice mix."""
+    from . import evolution as ev
+    D, _ = av.load_inputs(cfg)
+    fy = D["fy"].values
+    if not (fy == year).any():
+        raise ValueError(f"no rows for {year}")
+    art = C.ensure(cfg, "artifacts") / "advisor"
+    models = {"A_frozen_final_model": av.Advisor.load(art / "advisor_final.joblib")}
+    prev = fy < year
+    pick = av.Advisor(cfg).fit(D, prev & (fy < year - 1), prev & (fy == year - 1), boot=False)
+    b = av.Advisor(cfg).fit(D, prev, None, choose=pick.chosen)
+    b.overlap, b.overlap_meta = av.build_overlap(D[prev], cfg)
+    models["B_retrained_to_previous_year"] = b
+    m = fy == year
+    rows, advice = [], {}
+    for name, adv in models.items():
+        for meas in av.MEASURES:
+            rows.append({"model": name, "year": year, "measure": meas, "learner": adv.chosen[meas],
+                         **score(adv, D, m, meas)})
+        A = adv.advise_frame(D[m], D["shape"][m])
+        mv = A["recommendation"] == "MOVE_TO"
+        advice[name] = {"factories": int(m.sum()), "move_share": round(float(mv.mean()), 4),
+                        "target_mix": A.loc[mv, "target_shape"].value_counts(normalize=True).round(4).to_dict()}
+    out = pd.DataFrame(rows)
+    out.to_csv(C.ensure(cfg, "reports") / f"advisor_score_{year}.csv", index=False)
+    res = {"year": year, "scores": rows, "advice": advice,
+           "shape_mix": D.loc[m, "shape"].value_counts(normalize=True).round(4).to_dict()}
+    write_json(res, art / f"score_{year}.json")
+    return res

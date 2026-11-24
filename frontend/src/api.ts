@@ -21,6 +21,8 @@ export interface SchemeSummary {
 export interface Meta {
   schemes: SchemeSummary[];
   advised_years: number[];
+  data_years: number[];
+  test_year_shown: boolean;
   locked_years: number[];
   rule: { min_gain: number; min_n: number; gain_level: number; measure: string };
   min_n_group: number;

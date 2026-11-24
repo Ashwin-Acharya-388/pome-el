@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Route, Routes } from "react-router-dom";
 import { api, type Meta } from "./api";
+import { fy } from "./format";
 import Overview from "./pages/Overview";
 import GroupingPage from "./pages/GroupingPage";
 
@@ -25,7 +26,7 @@ export default function App() {
           </svg>
           <span>
             <strong>Factory Structure Replay</strong>
-            <small>ASI 2016-17 to 2022-23 · real data</small>
+            <small>{meta ? `ASI ${fy(meta.data_years[0])} to ${fy(meta.data_years[meta.data_years.length - 1])} · real data` : "ASI · real data"}</small>
           </span>
         </NavLink>
         <nav className="nav" aria-label="Groupings">

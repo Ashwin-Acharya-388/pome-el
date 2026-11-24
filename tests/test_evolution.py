@@ -49,6 +49,8 @@ def test_replay_site_endpoints():
     c = TestClient(create_app(cfg))
     m = c.get("/api/replay/meta").json()
     assert m["advised_years"] and all(y not in m["locked_years"] for y in m["advised_years"])
+    if m.get("test_year_shown"):   # the test year may be shown only after the one-time final test
+        assert (rdir.parent / "final_test.json").exists()
     pages = [s for s in m["schemes"] if s["page"]]
     assert pages and all(s["difference"] > 0 for s in pages)
     d = c.get(f"/api/replay/scheme/{pages[0]['scheme']}").json()

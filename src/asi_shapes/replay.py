@@ -6,7 +6,8 @@ PSL is masked, so factories cannot be followed; groups of similar factories are 
 grouping schemes (industry, state, size, automation level, ownership, export orientation, industry x size).
 For each group and year: shape mix, median real value added per person (2016-17 prices, WPI-deflated), share advised
 to move, and, from y to y+1, whether the group moved toward the shape it was advised and how its value added grew.
-The test year (split.test_years) is never used.
+The test year (split.test_years) is shown only when replay.include_test_year is true, i.e. after `advisor-test-final`
+has run: it is then reported, never used to choose anything.
 """
 from __future__ import annotations
 
@@ -41,6 +42,16 @@ def _out(cfg: dict):
     return d
 
 
+def hidden_years(cfg: dict) -> set:
+    """Years kept off the site: the test year, unless it is released after the one-time final test."""
+    if cfg["replay"].get("include_test_year"):
+        lock = C.path(cfg, "artifacts") / "advisor" / "final_test.json"
+        if not lock.exists():
+            raise RuntimeError("replay.include_test_year needs the one-time `advisor-test-final` to have run first")
+        return set()
+    return set(cfg["split"]["test_years"])
+
+
 def factory_frame(cfg: dict) -> pd.DataFrame:
     """Advisor frame + real value added per person + grouping keys (row-aligned with advisor.load_inputs)."""
     from . import pipeline as P
@@ -73,8 +84,7 @@ def rolling_advice(cfg: dict, D: pd.DataFrame, force: bool = False) -> pd.DataFr
     """Advice for each year y from a model trained on years < y (cached per year)."""
     out = _out(cfg)
     fy = D["fy"].values
-    locked = set(cfg["split"]["test_years"])
-    years = sorted(y for y in set(fy) if y not in locked)
+    years = sorted(y for y in set(fy) if y not in hidden_years(cfg))
     meas = cfg["advisor"]["decision_measure"]
     parts = []
     for y in years[1:]:
@@ -156,7 +166,7 @@ def build_scheme(D: pd.DataFrame, A: pd.DataFrame, scheme: str, cfg: dict, label
     col = SCHEMES[scheme]["col"]
     F = D[["fy", col, "shape", "log_real_va_pp", "real_va_pp_lakh", "y_gva_pp"]].copy()
     F = F.join(A[["recommendation", "target_shape", "gain_target"]])
-    F = F[F[col].notna() & (F[col].astype(str) != "nan") & ~F["fy"].isin(cfg["split"]["test_years"])]
+    F = F[F[col].notna() & (F[col].astype(str) != "nan") & ~F["fy"].isin(hidden_years(cfg))]
     years = sorted(F["fy"].unique().tolist())
     groups, pooled = [], []
     for key, G in F.groupby(col):
@@ -255,7 +265,9 @@ def stage_replay(cfg: dict, force: bool = False) -> dict:
         s["strength"] = ("clear" if s["page"] and s["difference_lo"] is not None and s["difference_lo"] > 0
                          else "suggestive" if s["page"] else "none")
     adv_years = sorted(int(y) for y in A.join(D["fy"])["fy"].unique())
-    meta = {"schemes": summaries, "advised_years": adv_years, "locked_years": cfg["split"]["test_years"],
+    data_years = sorted(int(y) for y in set(D["fy"]) if y not in hidden_years(cfg))
+    meta = {"schemes": summaries, "advised_years": adv_years, "data_years": data_years,
+            "locked_years": sorted(hidden_years(cfg)), "test_year_shown": bool(cfg["replay"].get("include_test_year")),
             "rule": {"min_gain": cfg["advisor"]["min_gain"], "min_n": cfg["advisor"]["overlap"]["min_n"],
                      "gain_level": cfg["advisor"]["gain_interval"]["level"], "measure": "log value added per person"},
             "min_n_group": rp["min_n"], "majority": rp["majority"], "shapes": SH,

@@ -3,6 +3,7 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2016-17,B,1,2000,ok,,year;block;dsl;type_of_org;cin;ISO_cert;yr_initial_production;acc_yr_from;acc_yr_to;no_mths_op;share_cap;RandD
 2016-17,C,1,2000,ok,,year;block;DSL;sno;GrossValueOpening;GrossValueAddDueToReval;GrossValueActualAddition;GrossValueDedAdj;GrossValueClose;DepUpToYearBeg;DepProvidedDuringtheYear;DepAdjustment;DepUptoyearend;NVO;NVC
 2016-17,E,1,2000,ok,,year;block;DSL;Sno;MandaysWorkedManuf;MandaysWorkedNonManu;MandaysWorkedTotal;AvgNoofPersonsWorked;NoofMandaysPaidfor;wagesSalary
+2016-17,F,1,2000,ok,,year;block;DSL;WorkDonebyOthers;RepMaintbuildgOtherConst;RepMaintOtherFixedAssetsOperatin;OpExpenses;ExpensesOnRawmaterial;InsCharges;RentPaidPlantMachOthFixAssets;ExpRD;RentPaidBuild;RentPaidLandleaseRoyalMines;IntPaid;PurchaseValueOfGoodsSold
 2016-17,H,1,2000,ok,,year;block;DSL;sno;ItemCode;UnitOfQty;QtyConsumed;PurchaseValue;RatePerUnit
 2016-17,I,1,2000,ok,,year;block;DSL;Sno;ItemCode;UnitQty;QtyConsumed;PurchValue;RatePerUnit
 2016-17,J,1,2000,ok,,yr;blk;dsl;j_i1;j_i3;j_i4;j_i5;j_i6;j_i7;j_i8;j_i9;j_i10;j_i11;j_i12;j_i13
@@ -10,6 +11,7 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2017-18,B,1,2000,ok,,yr;blk;ab01;b02;b03;b04;b05;b06f;b06t;b07;b08;b09
 2017-18,C,1,2000,ok,,yr;blk;ac01;c_11;c_13;c_14;c_15;c_16;c_17;c_18;c_19;c_110;c_111;c_112;c_113
 2017-18,E,1,2000,ok,,yr;blk;AE01;E11;E13;E14;E15;E16;E17;E18
+2017-18,F,1,2000,ok,,yr;blk;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11
 2017-18,H,1,2000,ok,,yr;blk;AH01;H11;H13;H14;H15;H16;H17
 2017-18,I,1,2000,ok,,yr;blk;AI01;I11;I13;I14;I15;I16;I17
 2017-18,J,1,2000,ok,,yr;blk;J01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113
@@ -17,6 +19,7 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2018-19,B,1,2000,ok,,YR;BLK;AB01;B02;B03;B04;B05;B06F;B06T;B07;B08;B09
 2018-19,C,1,2000,ok,,YR;BLK;AC01;C_11;C_13;C_14;C_15;C_16;C_17;C_18;C_19;C_110;C_111;C_112;C_113
 2018-19,E,1,2000,ok,,YR;BLK;AE01;E11;E13;E14;E15;E16;E17;E18
+2018-19,F,1,2000,ok,,YR;BLK;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11
 2018-19,H,1,2000,ok,,YR;BLK;AH01;H11;H13;H14;H15;H16;H17
 2018-19,I,1,2000,ok,,YR;BLK;AI01;I11;I13;I14;I15;I16;I17
 2018-19,J,1,2000,ok,,YR;BLK;AJ01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113
@@ -24,6 +27,7 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2019-20,B,1,2000,ok,,yr;blk;ab01;b02;b03;b04;b05;b06f;b06t;b07;b08;b09
 2019-20,C,1,2000,ok,,yr;blk;ac01;c_11;c_13;c_14;c_15;c_16;c_17;c_18;c_19;c_110;c_111;c_112;c_113
 2019-20,E,1,2000,ok,,yr;blk;AE01;E11;E13;E14;E15;E16;E17;E18
+2019-20,F,1,2000,ok,,yr;blk;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11;F12;F13
 2019-20,H,1,2000,ok,,yr;blk;AH01;H11;H13;H14;H15;H16;H17
 2019-20,I,1,2000,ok,,yr;blk;AI01;I11;I13;I14;I15;I16;I17
 2019-20,J,1,2000,ok,,yr;blk;AJ01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113
@@ -31,6 +35,7 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2020-21,B,1,2000,ok,,yr;blk;ab01;b02;b03;b04;b05;b06f;b06t;b07;b08;b09;b11
 2020-21,C,1,2000,ok,,yr;blk;ac01;c_11;c_13;c_14;c_15;c_16;c_17;c_18;c_19;c_110;c_111;c_112;c_113
 2020-21,E,1,2000,ok,,yr;blk;AE01;E11;E13;E14;E15;E16;E17;E18
+2020-21,F,1,2000,ok,,yr;blk;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11;F12;F13
 2020-21,H,1,2000,ok,,yr;blk;AH01;H11;H13;H14;H15;H16;H17
 2020-21,I,1,2000,ok,,yr;blk;AI01;I11;I13;I14;I15;I16;I17
 2020-21,J,1,2000,ok,,yr;blk;AJ01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113
@@ -38,6 +43,7 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2021-22,B,1,2000,ok,,yr;blk;ab01;b02;b03;b04;b05;b06f;b06t;b07;b08;b09;b11
 2021-22,C,1,2000,ok,,yr;blk;ac01;c_11;c_13;c_14;c_15;c_16;c_17;c_18;c_19;c_110;c_111;c_112;c_113
 2021-22,E,1,2000,ok,,yr;blk;AE01;E11;E13;E14;E15;E16;E17;E18
+2021-22,F,1,2000,ok,,yr;blk;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11;F12;F13
 2021-22,H,1,2000,ok,,yr;blk;AH01;H11;H13;H14;H15;H16;H17
 2021-22,I,1,2000,ok,,yr;blk;AI01;I11;I13;I14;I15;I16;I17
 2021-22,J,1,2000,ok,,yr;blk;AJ01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113
@@ -45,6 +51,7 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2022-23,B,1,2000,ok,,yr;blk;ab01;b02;b03;b04;b05;b06f;b06t;b07;b08;b09;b11
 2022-23,C,1,2000,ok,,yr;blk;ac01;c_11;c_13;c_14;c_15;c_16;c_17;c_18;c_19;c_110;c_111;c_112;c_113
 2022-23,E,1,2000,ok,,yr;blk;AE01;EI1;EI3;EI4;EI5;EI6;EI7;EI8
+2022-23,F,1,2000,ok,,yr;blk;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11;F12;F13
 2022-23,H,1,2000,ok,,yr;blk;AH01;HI1;HI3;HI4;HI5;HI6;HI7
 2022-23,I,1,2000,ok,,yr;blk;AI01;II1;II3;II4;II5;II6;II7
 2022-23,J,1,2000,ok,,yr;blk;AJ01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113
@@ -52,6 +59,15 @@ year,block,files,rows_sample,status,unresolved_required,columns
 2023-24,B,1,2000,ok,,yr;blk;ab01;b02;b03;b04;b05;b06f;b06t;b07;b08;b09;b11
 2023-24,C,1,2000,ok,,yr;blk;ac01;c_11;c_13;c_14;c_15;c_16;c_17;c_18;c_19;c_110;c_111;c_112;c_113
 2023-24,E,1,2000,ok,,yr;blk;AE01;EI1;EI3;EI4;EI5;EI6;EI7;EI8
+2023-24,F,1,2000,ok,,yr;blk;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11;F12;F13
 2023-24,H,1,2000,ok,,yr;blk;AH01;HI1;HI3;HI4;HI5;HI6;HI7
 2023-24,I,1,2000,ok,,yr;blk;AI01;II1;II3;II4;II5;II6;II7
 2023-24,J,1,2000,ok,,yr;blk;AJ01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113
+2024-25,A,1,2000,ok,,yr;blk;a1;a2;a3;a4;a5;a7;a8;a9;a10;a11;a12;bonus;pf;welfare;mwdays;nwdays;wdays;costop;expshare;mult
+2024-25,B,1,2000,ok,,yr;blk;ab01;b02;b03;b04;b05;b06f;b06t;b07;b08;b09;B09pt1;B09pt2;B09pt3;b11;b11pt1;b11pt2;b11pt3;b12
+2024-25,C,1,2000,ok,,yr;blk;ac01;c_11;c_13;c_14;c_15;c_16;c_17;c_18;c_19;c_110;c_111;c_112;c_113
+2024-25,E,1,2000,ok,,yr;blk;AE01;EI1;EI3;EI4;EI5;EI6;EI7;EI8
+2024-25,F,1,2000,ok,,yr;blk;AF01;F1;F2A;F2B;F3;F4;F5;F6;F7;F8;F9;F10;F11;F12;F13;F14;F15
+2024-25,H,1,2000,ok,,yr;blk;AH01;HI1;HI3;HI4;HI5;HI6;HI7
+2024-25,I,1,2000,ok,,yr;blk;AI01;II1;II3;II4;II5;II6;II7
+2024-25,J,1,2000,ok,,yr;blk;AJ01;J11;J13;J14;J15;J16;J17;J18;J19;J110;J111;J112;J113

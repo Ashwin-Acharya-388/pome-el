@@ -38,7 +38,8 @@ export default function Overview({ meta }: { meta: Meta }) {
             Model type chosen each year on the most recent training year:{" "}
             {Object.entries(meta.learner_by_year).map(([y, l], i) => (
               <span key={y}>{i ? ", " : ""}{fy(Number(y))} {l === "s_learner" ? "single model" : "one model per shape"}</span>
-            ))}. The one-model-per-shape version advises fewer moves, which explains the drop in the last year.
+            ))}. The one-model-per-shape version advises fewer moves, which explains the dip in 2022-23.
+            {meta.test_year_shown && " 2023-24 was the project's one-time test year and 2024-25 was added after it; both are shown for reporting only and were not used to choose anything."}
           </p>
         </Card>
       </div>

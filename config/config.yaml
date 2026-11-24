@@ -1,9 +1,9 @@
 # ASI workforce-shape classifier: single source of configuration.
 # Years are the START year of the financial year (2016 = 2016-17).
 seed: 42
-years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
 year_labels: {2016: "2016-17", 2017: "2017-18", 2018: "2018-19", 2019: "2019-20",
-              2020: "2020-21", 2021: "2021-22", 2022: "2022-23", 2023: "2023-24"}
+              2020: "2020-21", 2021: "2021-22", 2022: "2022-23", 2023: "2023-24", 2024: "2024-25"}
 
 paths:
   raw: data/raw                  # data/raw/<2016-17>/ (or <2016>/) holding one or more files per block
@@ -20,6 +20,7 @@ paths:
 staff_layout:
   default: 9
   2023: 10
+  2024: 10      # 2024-25 CSV: EI1 = 1..10 like 2023-24
 
 # Grand-total rows of the long blocks (verified on the real 2016-17..2023-24 files: the named total equals
 # its parts for 100% of factories). Harmonisation keeps ONLY the total row, because the blocks also carry
@@ -33,6 +34,14 @@ block_totals:
   H: {total: 23, parts: [12, 22]}
   I: {total: 7, parts: others}
   J: {total: 12, parts: others}
+# 2024-25 Block C has 14 rows (MoSPI Draft ASI Schedule 2024-25, Block C): 1 land, 2 land improvement, 3 building,
+# 4 plant & machinery, 5 transport, 6 pollution control, 7 information, computer & telecom equipment,
+# 8 software & database, 9 R&D and other IP products, 10 others, 11 sub-total (2 to 10), 12 capital work in
+# progress, 13 total (1+11+12), 14 non-produced intangible assets (outside the total).
+# Verified on the 2024-25 file: row 13 = rows 1..10 + 12 for 100% of factories.
+block_totals_by_year:
+  2024:
+    C: {total: 13, parts: [1, 11, 12]}
 
 # Extra per-factory sums of specific rows (used only by the extended feature set in `improve`).
 # Row meanings verified on the real files:
@@ -49,6 +58,12 @@ block_rows:
     input_basic: {rows: [12], field: value}
     energy_cost: {rows: [15, 16, 17, 18, 19], field: value}
     kwh: {rows: [15, 16], field: qty, unit: 28}
+block_rows_by_year:
+  2024:
+    C:
+      pm_net_close: {rows: [4], field: net_close}        # plant & machinery (row 3 until 2023-24)
+      it_net_close: {rows: [7, 8], field: net_close}     # ICT equipment + software & database (row 5 until 2023-24)
+      pm_addition: {rows: [4], field: gross_addition}
 
 # Capital stock basis. About 47% of open ASI factories report Block C on a NET-value basis only (gross opening /
 # closing and accumulated depreciation blank; net values, additions and depreciation filled and reconciling for
@@ -93,11 +108,12 @@ shapes:
 automation:
   # Nominal Rs are deflated before comparison with base-period medians (automation stage only).
   # WPI, Manufactured Products (weight 64.23), base 2011-12=100, financial-year averages, FINAL:
-  #   110.7, 113.8, 117.9, 118.3, 121.5, 135.0, 142.6, 140.2 (2016-17 .. 2023-24)
+  #   110.7, 113.8, 117.9, 118.3, 121.5, 135.0, 142.6, 140.2, 142.6 (2016-17 .. 2024-25)
   # Source: Economic Survey 2023-24 Statistical Appendix, Table 4.4 (data: Office of the Economic Adviser, DPIIT)
   #   https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/stat/tab44.pdf
+  # 2024-25: Economic Survey 2025-26 Statistical Appendix, Table 4.4 (same series; earlier years identical)
   # Stored relative to 2016-17 (= index / 110.7); only ratios matter.
-  price_index: {2016: 1.0, 2017: 1.0280, 2018: 1.0650, 2019: 1.0687, 2020: 1.0976, 2021: 1.2195, 2022: 1.2882, 2023: 1.2665}
+  price_index: {2016: 1.0, 2017: 1.0280, 2018: 1.0650, 2019: 1.0687, 2020: 1.0976, 2021: 1.2195, 2022: 1.2882, 2023: 1.2665, 2024: 1.2882}
   stage_names: {0: "manual", 1: "early", 2: "mixed", 3: "automated"}
 
 split:
@@ -206,6 +222,7 @@ replay:
   min_groups: 3      # schemes with fewer groups get no page
   min_group_years: 10  # a page needs at least this many group-years that followed AND that did not follow
   site_pages: [state]  # groupings published on the website (others are computed but not served)
+  include_test_year: true  # show 2023-24 on the site (reported only; allowed after the one-time advisor-test-final)
 
 benchmark:
   years: [2022, 2023]

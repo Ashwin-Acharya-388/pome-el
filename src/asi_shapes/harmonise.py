@@ -104,6 +104,15 @@ def apply_block_total(d: pd.DataFrame, sno: str, val: str, spec: dict | None, mi
     return pd.concat([d[s == tot], d[~has_tot & pm]])
 
 
+def year_spec(cfg: dict, key: str, fy: int) -> dict:
+    """cfg[key] with the per-year override cfg[key + '_by_year'][fy] merged in, block by block (layouts that
+    changed in a given year, e.g. the 14-row Block C of 2024-25)."""
+    base = dict(cfg.get(key, {}))
+    for blk, spec in (cfg.get(key + "_by_year", {}) or {}).get(int(fy), {}).items():
+        base[blk] = spec
+    return base
+
+
 def row_sums(d: pd.DataFrame, sno: str, specs: dict | None) -> pd.DataFrame:
     """Per-factory sums of selected row numbers, e.g. {"kwh": {"rows": [15, 16], "field": "qty", "unit": 28}}.
     Factories present in the block but without the row get 0."""
@@ -135,7 +144,7 @@ def _long_sum(cfg, res, fy, block, notes, name, tqa=None, extra: dict | None = N
     d["dsl"] = aio.key_str(d["dsl"])
     d["value"] = aio.to_num(d["value"])
     if extra is not None and "item" in d.columns:
-        rs = row_sums(d, "item", cfg.get("block_rows", {}).get(block))
+        rs = row_sums(d, "item", year_spec(cfg, "block_rows", fy).get(block))
         if len(rs.columns):
             extra[block] = rs
     if "item" in d.columns:
@@ -144,7 +153,7 @@ def _long_sum(cfg, res, fy, block, notes, name, tqa=None, extra: dict | None = N
             d = d[~txt]
             notes.append(f"block {block}: dropped {int(txt.sum())} rows labelled TOTAL")
         d["item_n"] = aio.to_num(d["item"])
-        bt = cfg.get("block_totals", {})
+        bt = year_spec(cfg, "block_totals", fy)
         kept = apply_block_total(d, "item_n", "value", bt.get(block), bt.get("min_match", 0.9),
                                  cfg["year_labels"][fy], block, notes, tqa)
         if kept is not None:
@@ -228,8 +237,8 @@ def harmonise_year(cfg: dict, fy: int, res: Resolver | None = None,
              if x in c.columns]
     for x in ccols + ["asset_sno"]:
         c[x] = aio.to_num(c[x])
-    c_rows = row_sums(c, "asset_sno", cfg.get("block_rows", {}).get("C"))
-    bt = cfg.get("block_totals", {})
+    c_rows = row_sums(c, "asset_sno", year_spec(cfg, "block_rows", fy).get("C"))
+    bt = year_spec(cfg, "block_totals", fy)
     kept = apply_block_total(c, "asset_sno", "gross_close", bt.get("C"), bt.get("min_match", 0.9), label, "C",
                              notes, tqa)
     if kept is not None:

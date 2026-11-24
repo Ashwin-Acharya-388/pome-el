@@ -7,6 +7,7 @@ status == 1 (open),2020-21,68009,54156,13853
 status == 1 (open),2021-22,68548,55087,13461
 status == 1 (open),2022-23,68462,56230,12232
 status == 1 (open),2023-24,68641,57274,11367
+status == 1 (open),2024-25,71134,59205,11929
 has Block E rows,2016-17,54250,54250,0
 has Block E rows,2017-18,53344,53344,0
 has Block E rows,2018-19,52851,52851,0
@@ -15,6 +16,7 @@ has Block E rows,2020-21,54156,54156,0
 has Block E rows,2021-22,55087,55087,0
 has Block E rows,2022-23,56230,56230,0
 has Block E rows,2023-24,57274,57274,0
+has Block E rows,2024-25,59205,59205,0
 single-unit return,2016-17,54250,49779,4471
 single-unit return,2017-18,53344,48304,5040
 single-unit return,2018-19,52851,47527,5324
@@ -23,6 +25,7 @@ single-unit return,2020-21,54156,48486,5670
 single-unit return,2021-22,55087,49069,6018
 single-unit return,2022-23,56230,49139,7091
 single-unit return,2023-24,57274,49832,7442
+single-unit return,2024-25,59205,51588,7617
 manufacturing NIC 10-33,2016-17,49779,45942,3837
 manufacturing NIC 10-33,2017-18,48304,44526,3778
 manufacturing NIC 10-33,2018-19,47527,43761,3766
@@ -31,6 +34,7 @@ manufacturing NIC 10-33,2020-21,48486,44591,3895
 manufacturing NIC 10-33,2021-22,49069,45131,3938
 manufacturing NIC 10-33,2022-23,49139,45144,3995
 manufacturing NIC 10-33,2023-24,49832,45654,4178
+manufacturing NIC 10-33,2024-25,51588,47135,4453
 persons engaged >= 1,2016-17,45942,45941,1
 persons engaged >= 1,2017-18,44526,44526,0
 persons engaged >= 1,2018-19,43761,43761,0
@@ -39,6 +43,7 @@ persons engaged >= 1,2020-21,44591,44591,0
 persons engaged >= 1,2021-22,45131,45130,1
 persons engaged >= 1,2022-23,45144,45143,1
 persons engaged >= 1,2023-24,45654,45654,0
+persons engaged >= 1,2024-25,47135,47135,0
 base workforce > 0 (direct + contract),2016-17,45941,45720,221
 base workforce > 0 (direct + contract),2017-18,44526,44332,194
 base workforce > 0 (direct + contract),2018-19,43761,43568,193
@@ -47,6 +52,7 @@ base workforce > 0 (direct + contract),2020-21,44591,44403,188
 base workforce > 0 (direct + contract),2021-22,45130,44977,153
 base workforce > 0 (direct + contract),2022-23,45143,44974,169
 base workforce > 0 (direct + contract),2023-24,45654,45489,165
+base workforce > 0 (direct + contract),2024-25,47135,46905,230
 multiplier > 0,2016-17,45720,45720,0
 multiplier > 0,2017-18,44332,44332,0
 multiplier > 0,2018-19,43568,43568,0
@@ -55,6 +61,7 @@ multiplier > 0,2020-21,44403,44403,0
 multiplier > 0,2021-22,44977,44977,0
 multiplier > 0,2022-23,44974,44974,0
 multiplier > 0,2023-24,45489,45489,0
+multiplier > 0,2024-25,46905,46905,0
 net closing capital > 0,2016-17,45720,45688,32
 net closing capital > 0,2017-18,44332,44181,151
 net closing capital > 0,2018-19,43568,43457,111
@@ -63,6 +70,7 @@ net closing capital > 0,2020-21,44403,44259,144
 net closing capital > 0,2021-22,44977,44823,154
 net closing capital > 0,2022-23,44974,44826,148
 net closing capital > 0,2023-24,45489,45348,141
+net closing capital > 0,2024-25,46905,46859,46
 opening capital >= 0 and addition >= 0,2016-17,45688,45688,0
 opening capital >= 0 and addition >= 0,2017-18,44181,44181,0
 opening capital >= 0 and addition >= 0,2018-19,43457,43457,0
@@ -71,6 +79,7 @@ opening capital >= 0 and addition >= 0,2020-21,44259,44259,0
 opening capital >= 0 and addition >= 0,2021-22,44823,44823,0
 opening capital >= 0 and addition >= 0,2022-23,44826,44826,0
 opening capital >= 0 and addition >= 0,2023-24,45348,45348,0
+opening capital >= 0 and addition >= 0,2024-25,46859,46859,0
 output value > 0,2016-17,45688,45688,0
 output value > 0,2017-18,44181,44181,0
 output value > 0,2018-19,43457,43457,0
@@ -79,3 +88,4 @@ output value > 0,2020-21,44259,44259,0
 output value > 0,2021-22,44823,44823,0
 output value > 0,2022-23,44826,44826,0
 output value > 0,2023-24,45348,45348,0
+output value > 0,2024-25,46859,46859,0

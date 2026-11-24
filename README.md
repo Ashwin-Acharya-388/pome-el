@@ -117,6 +117,8 @@ http://127.0.0.1:8000/ . Real data only.
   `artifacts/advisor/replay/advice_<year>.parquet`). Factories are grouped (PSL is masked) under 10 candidate
   groupings; a group's advice is MOVE when at least half its factories are advised to move, and it "followed" when
   the advised shape's share rose by the next year. Value added per person = group median, 2016-17 prices (WPI).
+  2023-24 is shown (`replay.include_test_year: true`) only because the one-time `advisor-test-final` has already
+  run; it is reported, not used for any choice.
 * **Pages**: a grouping gets a page when following the advice went with faster next-year growth, with at least 10
   group-years each way (`replay` in config); labelled *clear* if the 90% bootstrap range is above zero, else
   *suggestive*. Only the groupings in `replay.site_pages` (State) are published. The test year is never used.

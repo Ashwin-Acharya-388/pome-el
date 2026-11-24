@@ -189,3 +189,25 @@ Reading: when a real effect exists the advice is right about 4 times in 5 and fo
 With a hidden confounder and no real effect, the advisor still recommends a move to 25% of factories, and it
 overstates gains by about 60% when the confounder is present. Synthetic numbers show how the method behaves; they
 are not findings about real factories.
+
+## New year: ASI 2024-25 (`advisor-score-year --year 2024`)
+
+Data: MoSPI ASI 2024-25 unit-level CSVs (copied to `data/raw/2024-25/`), 46,859 labelled factories, 42,807 with
+Block J output used by the advisor. WPI manufactured products 2024-25 = 142.6 (Economic Survey 2025-26, Table 4.4).
+Block C changed to a 14-row layout in 2024-25 (MoSPI Draft ASI Schedule 2024-25): total = row 13 (1+11+12), plant &
+machinery = row 4, IT = rows 7+8 (`block_totals_by_year`, `block_rows_by_year` in config); verified on the file
+(row 13 = rows 1..10 + 12 for 100% of factories). Frozen shape definitions and all 2016-17..2023-24 data unchanged.
+
+| Measure | Model | R2 | Coverage of 90% range | Mean width | Direction accuracy |
+|---|---|---|---|---|---|
+| Value added per person | A frozen final model (2 years ahead) | 0.459 | 88.9% | 2.28 | 75.9% |
+| | B retrained to 2023-24 (1 year ahead) | 0.465 | 89.2% | 2.29 | 76.1% |
+| Output per person | A | 0.678 | 88.8% | 1.97 | 81.6% |
+| | B | 0.688 | 89.4% | 1.98 | 81.8% |
+| Labour cost share | A | 0.316 | 90.2% | 0.38 | 74.8% |
+| | B | 0.344 | 90.2% | 0.38 | 75.0% |
+| Surplus proxy per person | A | 0.331 | 89.8% | 1.02 | 64.4% |
+| | B | 0.356 | 89.8% | 1.02 | 64.6% |
+
+Advice for 2024-25: MOVE 55.9% (A) / 60.8% (B), 93-96% of moves toward diamond. Shape mix 2024-25: contract-hollow
+39.8%, diamond 21.4%, column 20.9%, pyramid 17.9% (contract-hollow continues its rise from 29% in 2016-17).

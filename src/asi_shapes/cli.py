@@ -40,6 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("advisor-walkforward", help="structure advisor: train on years <= t, score t+1 and t+2 (test year never used)")
     sub.add_parser("evolution-groups", help="real data: train <= t, follow groups of similar factories to t+1, t+2")
     sub.add_parser("evolution-simulate", help="SYNTHETIC companies with ids: advice vs planted truth, followers vs not")
+    sy_ = sub.add_parser("advisor-score-year", help="score the advisor on one later, never-trained-on year (e.g. 2024)")
+    sy_.add_argument("--year", type=int, required=True)
     rp_ = sub.add_parser("replay", help="website data: each year advised by a model trained on earlier years, by group")
     rp_.add_argument("--force", action="store_true", help="refit the yearly models instead of using the cache")
     sub.add_parser("advisor-explain", help="structure advisor: global SHAP importance (validation sample) for the web app")
@@ -112,6 +114,10 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "evolution-simulate":
         from . import evolution as EV
         print(json.dumps(EV.stage_simulate(cfg)["results"], indent=1))
+    elif a.cmd == "advisor-score-year":
+        from . import walkforward as WF
+        r_ = WF.stage_score_year(cfg, a.year)
+        print(pd.DataFrame(r_["scores"]).round(4).to_string(index=False)); print(json.dumps(r_["advice"], indent=1))
     elif a.cmd == "replay":
         from . import replay as RP
         print(json.dumps(RP.stage_replay(cfg, force=a.force)["schemes"], indent=1, default=str))

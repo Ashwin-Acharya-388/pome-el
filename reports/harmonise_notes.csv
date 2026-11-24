@@ -31,3 +31,7 @@ note
 "2023-24: block H uses total row 23 (= [12, 22]; matches 100.0% of 58511 factories); 0 factories without it use their part rows"
 2023-24: block I uses total row 7 (= others; matches 100.0% of 9261 factories); 0 factories without it use their part rows
 2023-24: block J uses total row 12 (= others; matches 100.0% of 49656 factories); 0 factories without it use their part rows
+"2024-25: block C uses total row 13 (= [1, 11, 12]; matches 100.0% of 36234 factories); 2 factories without it use their part rows"
+"2024-25: block H uses total row 23 (= [12, 22]; matches 100.0% of 60265 factories); 0 factories without it use their part rows"
+2024-25: block I uses total row 7 (= others; matches 100.0% of 9071 factories); 0 factories without it use their part rows
+2024-25: block J uses total row 12 (= others; matches 100.0% of 51158 factories); 0 factories without it use their part rows
